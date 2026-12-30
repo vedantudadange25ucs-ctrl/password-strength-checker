@@ -4,8 +4,6 @@ import math
 import string
 import urllib.request
 from getpass import getpass
- 
-# A tiny sample. Real systems check against large breached-password lists.
 COMMON = {"password", "123456", "12345678", "123456789", "qwerty", "abc123",
           "password1", "111111", "iloveyou", "admin", "welcome", "letmein"}
 SEQUENCES = (string.ascii_lowercase, string.digits,
@@ -20,13 +18,8 @@ def has_sequence(password, size=4):
         if any(chunk in s or chunk in s[::-1] for s in SEQUENCES):
             return True
     return False
- 
- 
-# Common swaps that attackers already try: @ for a, 0 for o, and so on.
-SWAPS = str.maketrans("@4310$57", "aaeiosst")
- 
- 
-def is_common(password):
+ SWAPS = str.maketrans("@4310$57", "aaeiosst")
+ def is_common(password):
     """Catch common words even with swaps or extra digits/symbols at the ends."""
     lower = password.lower()
     edges = string.digits + string.punctuation
